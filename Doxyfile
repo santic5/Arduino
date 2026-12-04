@@ -1,0 +1,55 @@
+# Doxyfile - Control de acceso y confort térmico (Arduino Mega 2560)
+# Generar la documentación desde esta carpeta con:  doxygen Doxyfile
+# Resultado: docs/doxygen/html/index.html
+
+PROJECT_NAME           = "Control de acceso y confort térmico"
+PROJECT_BRIEF          = "Arquitectura Computacional - Universidad del Cauca"
+PROJECT_NUMBER         = 1.0
+OUTPUT_DIRECTORY       = docs/doxygen
+OUTPUT_LANGUAGE        = Spanish
+INPUT_ENCODING         = UTF-8
+
+INPUT                  = docs/mainpage.md docs/pruebas.md ARQ3
+FILE_PATTERNS          = *.ino *.h *.cpp *.md
+EXTENSION_MAPPING      = ino=C++
+RECURSIVE              = NO
+# Librerías de Luis Llamas incluidas en la carpeta del sketch: no se documentan aquí
+EXCLUDE                = ARQ3/StateMachineLib.h ARQ3/StateMachineLib.cpp ARQ3/AsyncTaskLib.h ARQ3/AsyncTaskLib.cpp
+IMAGE_PATH             = docs/img
+
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+EXTRACT_PRIVATE        = YES
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+JAVADOC_AUTOBRIEF      = YES
+OPTIMIZE_OUTPUT_FOR_C  = NO
+SORT_MEMBER_DOCS       = NO
+GROUP_NESTED_COMPOUNDS = YES
+
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+GENERATE_TREEVIEW      = YES
+HTML_COLORSTYLE        = LIGHT
+
+# Gráficos de llamadas e includes con Graphviz (programa "dot").
+# Viene en NO para que la documentación se genere sin errores en cualquier PC.
+# El diagrama de estados NO depende de esto: es una imagen (docs/img/fsm.png).
+# Para activar los gráficos:
+#   1. Instalar Graphviz (https://graphviz.org/download/) marcando "Add Graphviz to the system PATH".
+#   2. Cerrar y volver a abrir la consola, y comprobar con:  dot -V
+#   3. Cambiar HAVE_DOT a YES. Si "dot -V" no funciona, poner también:
+#      DOT_PATH = "C:/Program Files/Graphviz/bin"
+HAVE_DOT               = NO
+DOT_PATH               =
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+INCLUDE_GRAPH          = YES
+INCLUDED_BY_GRAPH      = YES
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES
+
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = YES

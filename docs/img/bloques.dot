@@ -1,0 +1,33 @@
+digraph G {
+  rankdir=LR; bgcolor="white"; pad=0.3; nodesep=0.25; ranksep=0.9; newrank=true;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, color="#555555"];
+  edge [color="#666666", arrowsize=0.8];
+  subgraph cluster_in { label="Entradas"; fontname="Helvetica-Bold"; fontsize=13; color="#1D9E75"; style="rounded";
+    rfid [label="Lector RFID RC522\n(SPI 50-53, RST 6)", fillcolor="#E1F5EE"];
+    kp   [label="Teclado 4x4\n(30-36, 38-43)", fillcolor="#E1F5EE"];
+    dht  [label="DHT22\n(pin 22)", fillcolor="#E1F5EE"];
+    ntc  [label="Sensor NTC\n(A0)", fillcolor="#E1F5EE"];
+    luz  [label="Sensor de luz\n(A3)", fillcolor="#E1F5EE"];
+    hall [label="Sensor Hall KY-024\n(pin 47)", fillcolor="#E1F5EE"];
+    btn  [label="Botón salida / bloqueo\n(pin 49)", fillcolor="#E1F5EE"];
+  }
+  subgraph cluster_mega { label="Arduino Mega 2560"; fontname="Helvetica-Bold"; fontsize=13; color="#185FA5"; style="rounded";
+    acc  [label="Control de acceso\nRFID, clave, intentos,\nfranjas, cambio de clave", fillcolor="#E6F1FB"];
+    fsm  [label="Máquina de estados\n(StateMachineLib)\n7 estados, 18 transiciones", fillcolor="#E6F1FB"];
+    pmv  [label="Confort térmico\nPMV ISO 7730 por perfil\n+ número de personas", fillcolor="#E6F1FB"];
+    task [label="Tareas asíncronas\n(AsyncTaskLib)", fillcolor="#E6F1FB"];
+    eep  [label="EEPROM\nusuarios, tarjetas, claves", fillcolor="#E6F1FB"];
+  }
+  subgraph cluster_out { label="Salidas"; fontname="Helvetica-Bold"; fontsize=13; color="#D85A30"; style="rounded";
+    lcd  [label="LCD 16x2\n(12, 11, 5-2)", fillcolor="#FAECE7"];
+    led  [label="LED RGB = cerradura\n(R 44, G 48, B 46)", fillcolor="#FAECE7"];
+    buz  [label="Buzzer\n(pin 7)", fillcolor="#FAECE7"];
+    rel  [label="Relé + ventilador 12 V\n(pin 45, UPS)", fillcolor="#FAECE7"];
+    srv  [label="Servomotor\n(pin 8)", fillcolor="#FAECE7"];
+  }
+  {rfid kp btn} -> acc;
+  {dht ntc luz} -> pmv;
+  hall -> fsm;
+  acc -> fsm; pmv -> fsm; task -> fsm [dir=both]; acc -> eep [dir=both];
+  fsm -> {lcd led buz rel srv};
+}

@@ -1,0 +1,24 @@
+digraph G {
+  rankdir=TB; bgcolor="white"; pad=0.3; nodesep=0.35; ranksep=0.35;
+  node [fontname="Helvetica", fontsize=11, style=filled, color="#555555"];
+  edge [fontname="Helvetica", fontsize=10, color="#666666", arrowsize=0.7];
+  t    [label="TaskSensores cada 500 ms", shape=box, style="rounded,filled", fillcolor="#EEEEEE"];
+  rele [label="¿El relé cambió\nhace < 0.8 s?", shape=diamond, fillcolor="#FAEEDA"];
+  skip [label="No leer (ruido)", shape=box, fillcolor="#EEEEEE"];
+  dht  [label="DHT22 cada 2.1 s:\nTa y HR\n(descarta valores imposibles\ny saltos bruscos)", shape=box, fillcolor="#E6F1FB"];
+  ntc  [label="NTC (A0): Tr\n(calibrado con Ta;\nsi |Tr - Ta| > 10 °C usa Ta)", shape=box, fillcolor="#E6F1FB"];
+  luz  [label="Luz (A3) en lux", shape=box, fillcolor="#E6F1FB"];
+  pmv  [label="PMV ISO 7730 con met y clo\ndel usuario de la sesión", shape=box, fillcolor="#E1F5EE"];
+  umb  [label="Umbrales según personas:\nalto = 0.5 - 0.1·(p - 1)\nbajo = -0.7 - 0.1·(p - 1)", shape=box, fillcolor="#E1F5EE"];
+  alarm[label="¿T > 30 °C en 3\nlecturas seguidas?", shape=diamond, fillcolor="#FAEEDA"];
+  alr  [label="ALARMA\nbuzzer + LED rojo", shape=box, fillcolor="#FCEBEB"];
+  alto [label="¿PMV > umbral alto?", shape=diamond, fillcolor="#FAEEDA"];
+  vent [label="PMV_ALTO 3 s\nventilador ON\n(se apaga con PMV < alto - 0.3)", shape=box, fillcolor="#FCEBEB"];
+  bajo [label="¿PMV < umbral bajo?", shape=diamond, fillcolor="#FAEEDA"];
+  serv [label="PMV_BAJO 2 s\nservo 0°-180°-0°", shape=box, fillcolor="#E6F1FB"];
+  ok   [label="Confort: sigue en MONITOR", shape=box, style="rounded,filled", fillcolor="#E1F5EE"];
+  t -> rele; rele -> skip [label="sí"]; rele -> dht [label="no"]; dht -> ntc -> luz -> pmv -> umb -> alarm;
+  alarm -> alr [label="sí"]; alarm -> alto [label="no"];
+  alto -> vent [label="sí"]; alto -> bajo [label="no"];
+  bajo -> serv [label="sí"]; bajo -> ok [label="no"];
+}

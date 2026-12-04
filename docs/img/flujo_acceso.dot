@@ -1,0 +1,27 @@
+digraph G {
+  rankdir=TB; bgcolor="white"; pad=0.3; nodesep=0.35; ranksep=0.35;
+  node [fontname="Helvetica", fontsize=11, style=filled, color="#555555"];
+  edge [fontname="Helvetica", fontsize=10, color="#666666", arrowsize=0.7];
+  ini  [label="IDLE: acerque tarjeta", shape=box, style="rounded,filled", fillcolor="#EEEEEE"];
+  reg  [label="¿Tarjeta\nregistrada?", shape=diamond, fillcolor="#FAEEDA"];
+  libre[label="¿Hay usuario\nsin tarjeta?", shape=diamond, fillcolor="#FAEEDA"];
+  alta [label="Registrar tarjeta\n(EEPROM)", shape=box, fillcolor="#E6F1FB"];
+  fran [label="¿Dentro de su\nfranja horaria?", shape=diamond, fillcolor="#FAEEDA"];
+  errh [label="ERR Horario", shape=box, fillcolor="#FCEBEB"];
+  clave[label="Pedir clave\n(enmascarada)", shape=box, fillcolor="#E6F1FB"];
+  ok   [label="¿Clave\ncorrecta?", shape=diamond, fillcolor="#FAEEDA"];
+  fallo[label="Intento fallido\nintentos + 1", shape=box, fillcolor="#FCEBEB"];
+  tres [label="¿3 intentos?", shape=diamond, fillcolor="#FAEEDA"];
+  bloq [label="BLOQUEO 10 s\nLED rojo + sonido", shape=box, fillcolor="#FCEBEB"];
+  usos [label="¿Clave con\n4 usos?", shape=diamond, fillcolor="#FAEEDA"];
+  nueva[label="Pedir clave nueva\n(distinta de la actual\ny la anterior)", shape=box, fillcolor="#E6F1FB"];
+  open [label="OPEN 5 s: LED verde + buzzer\npersonas + 1, usos + 1", shape=box, fillcolor="#E1F5EE"];
+  mon  [label="CONFIG / MONITOR\n(confort con el perfil del usuario)", shape=box, style="rounded,filled", fillcolor="#E1F5EE"];
+  ini -> reg; reg -> fran [label="sí"]; reg -> libre [label="no"];
+  libre -> alta [label="sí"]; libre -> fallo [label="no"]; alta -> fran;
+  fran -> clave [label="sí"]; fran -> errh [label="no"]; errh -> ini;
+  clave -> ok; ok -> usos [label="sí"]; ok -> fallo [label="no"];
+  fallo -> tres; tres -> bloq [label="sí"]; tres -> clave [label="no"]; bloq -> ini [label="10 s o botón"];
+  usos -> nueva [label="sí"]; usos -> open [label="no"]; nueva -> open;
+  open -> mon; mon -> ini [label="tecla * o 2 min\nsin actividad"];
+}

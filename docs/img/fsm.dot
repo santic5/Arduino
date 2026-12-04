@@ -1,0 +1,29 @@
+digraph FSM {
+  rankdir=LR; bgcolor="white"; pad=0.3; nodesep=0.5; ranksep=0.8;
+  node [shape=ellipse, style=filled, fontname="Helvetica", fontsize=12, color="#444444"];
+  edge [fontname="Helvetica", fontsize=10, color="#555555"];
+  INICIO  [label="INICIO\nSeguridad\nRFID + clave", fillcolor="#f8d7da"];
+  BLOQUEO [label="BLOQUEO\nrojo 500/500 ms\n+ sonido, 10 s", fillcolor="#f8d7da"];
+  CONFIG  [label="CONFIG\nRead_Tag / Save_Info\nverde + buzzer (OPEN)", fillcolor="#fff3cd"];
+  MONITOR [label="MONITOR\nT, HR, luz\ncalcular PMV", fillcolor="#fff3cd"];
+  PMV_ALTO[label="PMV_ALTO\nventilador\nrojo 100/500 ms", fillcolor="#f8d7da"];
+  PMV_BAJO[label="PMV_BAJO\nservomotor\nazul 100/400 ms", fillcolor="#d6e4f5"];
+  ALARMA  [label="ALARMA\nbuzzer\nrojo 100/500 ms", fillcolor="#f8d7da"];
+  INICIO -> CONFIG  [label="clave_correcta"];
+  INICIO -> BLOQUEO [label="3 intentos fallidos"];
+  INICIO -> ALARMA  [label="intrusión*", style=dashed];
+  BLOQUEO -> INICIO [label="botón / 10 s*"];
+  BLOQUEO -> ALARMA [label="intrusión*", style=dashed];
+  CONFIG -> MONITOR [label="Tiempo_5_sec"];
+  CONFIG -> INICIO  [label="tecla *  (salir)*", style=dashed];
+  MONITOR -> CONFIG [label="Tiempo_3_sec"];
+  MONITOR -> PMV_ALTO [label="PMV > 0.5"];
+  MONITOR -> PMV_BAJO [label="PMV < -0.7"];
+  MONITOR -> ALARMA [label="T > 30 °C\n3 lecturas seguidas"];
+  MONITOR -> INICIO [label="tecla *  (salir)*", style=dashed];
+  PMV_ALTO -> MONITOR [label="Tiempo_3_sec"];
+  PMV_BAJO -> MONITOR [label="Tiempo_2_sec"];
+  PMV_ALTO -> INICIO [label="tecla *  (salir)*", style=dashed];
+  PMV_BAJO -> INICIO [label="tecla *  (salir)*", style=dashed];
+  ALARMA -> INICIO [label="tecla #"];
+}
